@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+
+  --color-ink: #161616;
+  --color-paper: #f4f1ea;
+  --color-paper-2: #e6e0d4;
+  --color-card: #fffcf6;
+  --color-ice: #d7ebe6;
+  --color-muted: #4a463f;
+  --color-teal: #176e78;
+  --color-teal-deep: #0e4c54;
+  --color-copper: #6e432c;
+  --color-marker: #f0e14a;
+  --color-line: #161616;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-paper-2);
+    color: var(--color-ink);
+    font-family: var(--font-serif);
+  }
+
+  ::selection {
+    background: var(--color-marker);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.t-kicker {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.t-stand {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.t-folio {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.t-mast {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2vw, 1.85rem);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.t-word {
+  font-family: var(--font-display);
+  font-size: clamp(4.4rem, 16vw, 9.2rem);
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  line-height: 0.78;
+  text-transform: uppercase;
+}
+
+.t-smash {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 11vw, 8.4rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 0.8;
+  text-transform: uppercase;
+}
+
+.t-column {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  hyphens: auto;
+  line-height: 1.48;
+  text-wrap: pretty;
+}
+
+.dropcap::first-letter {
+  float: left;
+  padding: 0.12rem 0.4rem 0 0;
+  font-family: var(--font-display);
+  font-size: 3.4rem;
+  font-weight: 600;
+  line-height: 0.72;
+}
+
+.lift {
+  box-shadow: 0 16px 36px rgb(22 22 22 / 0.14);
+}
+
+.spec-on [data-part] {
+  outline: 1px dashed var(--color-teal);
+  outline-offset: 3px;
+}
+
+.spec-on [data-part]::after {
+  content: attr(data-part);
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 4;
+  padding: 0.12rem 0.4rem;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  pointer-events: none;
+  text-transform: uppercase;
+}
+
+.spec-on .col-guide {
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent,
+    transparent calc(100% / 12 - 1px),
+    rgb(110 67 44 / 0.45) calc(100% / 12 - 1px),
+    rgb(110 67 44 / 0.45) calc(100% / 12)
+  );
+}
