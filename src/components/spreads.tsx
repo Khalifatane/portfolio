@@ -18,16 +18,19 @@ const proofs = [
 
 const studioImages = [
   {
-    src: "/assirou.jpg",
-    alt: "Détail d’une façade en briques ornée de sculptures",
-  },
-  {
+    title: "APPel MANQUÉ",
     src: "/c%20m%27a%20copine.jpg",
-    alt: "Affiche du film C m’a copine, avec des personnes au bord de l’eau",
+    alt: "Affiche du court métrage C’est ma copine",
   },
   {
+    title: "Le faux-lion sans arène",
     src: "/Sampu%20.Des%20lions%20sans%20arenes.jpg",
-    alt: "Artiste masqué en costume lors d’une performance",
+    alt: "Image du film Le faux-lion sans arène",
+  },
+  {
+    title: "Le fils du Damel",
+    src: "/assirou.jpg",
+    alt: "Image du film Le fils du Damel",
   },
 ];
 
@@ -136,15 +139,19 @@ function Feature() {
 function Studio() {
   const [imageIndex, setImageIndex] = useState(0);
   const [openLedger, setOpenLedger] = useState<string | null>("APPel MANQUÉ");
-  const isLionStory = openLedger === "Le faux-lion sans arène";
+  const activeFilm = studioImages[imageIndex].title;
+  const isLionStory = activeFilm === "Le faux-lion sans arène";
+  const isDamelStory = activeFilm === "Le fils du Damel";
 
   useEffect(() => {
     const intervalId = window.setInterval(() => {
-      setImageIndex((currentIndex) => (currentIndex + 1) % studioImages.length);
+      const nextIndex = (imageIndex + 1) % studioImages.length;
+      setImageIndex(nextIndex);
+      setOpenLedger(studioImages[nextIndex].title);
     }, 5000);
 
     return () => window.clearInterval(intervalId);
-  }, []);
+  }, [imageIndex]);
 
   return (
     <article className="border-t-8 border-paper-2">
@@ -156,16 +163,139 @@ function Studio() {
                 type="button"
                 aria-expanded={openLedger === ledger.title}
                 aria-controls={`ledger-${index}`}
-                onClick={() => setOpenLedger(ledger.title)}
+                onClick={() => {
+                  setOpenLedger(ledger.title);
+                  const slideIndex = studioImages.findIndex((image) => image.title === ledger.title);
+                  if (slideIndex !== -1) setImageIndex(slideIndex);
+                }}
                 className={`${ledger.tone} block w-full px-3 py-2 text-left text-paper t-kicker`}
               >
                 {ledger.title}
               </button>
             </h3>
             {openLedger === ledger.title ? (
-              <p id={`ledger-${index}`} className="p-3 font-serif text-sm leading-snug">
-                {ledger.body}
-              </p>
+              index === 0 ? (
+                <div id="ledger-0" className="p-3">
+                  <div className="grid grid-cols-[112px_minmax(0,1fr)] gap-3">
+                    <img
+                      src="/c%20m%27a%20copine.jpg"
+                      alt="Affiche du court métrage C’est ma copine"
+                      className="aspect-[3/4] w-full border border-ink object-cover"
+                    />
+                    <div className="min-w-0">
+                      <h4 className="font-display text-2xl leading-none uppercase">C&apos;est ma copine</h4>
+                      <ul className="mt-2 flex flex-wrap gap-x-2 gap-y-1 font-serif text-xs text-muted">
+                        <li>2025</li>
+                        <li aria-hidden="true">·</li>
+                        <li>Court métrage</li>
+                        <li aria-hidden="true">·</li>
+                        <li>Sénégal</li>
+                      </ul>
+                      <p className="mt-3 font-serif text-sm leading-snug">
+                        Dans une ruelle de Médina, Pape, Baye et Ousmane jouent aux dés et plaisantent. À proximité, Aïssatou attend l’appel de Mamadou. Confrontée aux provocations des garçons et inquiète de leurs comportements suspects, elle finit par appeler la police. Une scène ordinaire révèle alors une réalité plus sombre.
+                      </p>
+                    </div>
+                  </div>
+                  <dl className="mt-3 divide-y divide-ink border-y border-ink font-serif text-xs">
+                    <div className="grid grid-cols-[92px_minmax(0,1fr)] gap-2 py-2">
+                      <dt className="font-display uppercase">Réalisation</dt>
+                      <dd>Khalifa DIOP</dd>
+                    </div>
+                    <div className="grid grid-cols-[92px_minmax(0,1fr)] gap-2 py-2">
+                      <dt className="font-display uppercase">Scénario</dt>
+                      <dd>Khalifa DIOP</dd>
+                    </div>
+                    <div className="grid grid-cols-[92px_minmax(0,1fr)] gap-2 py-2">
+                      <dt className="font-display uppercase">Distribution</dt>
+                      <dd>Pape Ngor Tine, Ousmane Boye, Khadija Sene, Aliou Gueye, Pape, Ousme, Aissatou et Baye</dd>
+                    </div>
+                    <div className="grid grid-cols-[92px_minmax(0,1fr)] gap-2 py-2">
+                      <dt className="font-display uppercase">Année</dt>
+                      <dd>2025</dd>
+                    </div>
+                  </dl>
+                </div>
+              ) : index === 1 ? (
+                <div id="ledger-1" className="p-3">
+                  <div className="grid grid-cols-[112px_minmax(0,1fr)] gap-3">
+                    <img
+                      src="/Sampu%20.Des%20lions%20sans%20arenes.jpg"
+                      alt="Affiche du court métrage Le faux-lion sans arène"
+                      className="aspect-[3/4] w-full border border-ink object-cover"
+                    />
+                    <div className="min-w-0">
+                      <h4 className="font-display text-2xl leading-none uppercase">Le faux-lion sans arène</h4>
+                      <ul className="mt-2 flex flex-wrap gap-x-2 gap-y-1 font-serif text-xs text-muted">
+                        <li>2025</li>
+                        <li aria-hidden="true">·</li>
+                        <li>Court métrage</li>
+                        <li aria-hidden="true">·</li>
+                        <li>Sénégal</li>
+                      </ul>
+                      <p className="mt-3 font-serif text-sm leading-snug">
+                        À Saint-Louis, un faux-lion erre dans les rues, loin de son arène. À travers des témoignages et des reconstitutions, le film explore les obstacles à la pratique du Simb. Au Ndar-Ndar Café, musique et chorégraphie font renaître le spectacle, interrogeant la place de cette tradition dans l’espace public et la mémoire collective.
+                      </p>
+                    </div>
+                  </div>
+                  <dl className="mt-3 divide-y divide-ink border-y border-ink font-serif text-xs">
+                    <div className="grid grid-cols-[92px_minmax(0,1fr)] gap-2 py-2">
+                      <dt className="font-display uppercase">Réalisation</dt>
+                      <dd>Khalifa DIOP</dd>
+                    </div>
+                    <div className="grid grid-cols-[92px_minmax(0,1fr)] gap-2 py-2">
+                      <dt className="font-display uppercase">Scénario</dt>
+                      <dd>Khalifa DIOP</dd>
+                    </div>
+                    <div className="grid grid-cols-[92px_minmax(0,1fr)] gap-2 py-2">
+                      <dt className="font-display uppercase">Avec</dt>
+                      <dd>Ousseynou, Lamine, Aliou Kara</dd>
+                    </div>
+                    <div className="grid grid-cols-[92px_minmax(0,1fr)] gap-2 py-2">
+                      <dt className="font-display uppercase">Année</dt>
+                      <dd>2026</dd>
+                    </div>
+                  </dl>
+                </div>
+              ) : index === 2 ? (
+                <div id="ledger-2" className="p-3">
+                  <div className="grid grid-cols-[112px_minmax(0,1fr)] gap-3">
+                    <img
+                      src="/assirou.jpg"
+                      alt="Image du film Le fils du Damel"
+                      className="aspect-[3/4] w-full border border-ink object-cover"
+                    />
+                    <div className="min-w-0">
+                      <h4 className="font-display text-2xl leading-none uppercase">Le fils du Damel</h4>
+                      <ul className="mt-2 flex flex-wrap gap-x-2 gap-y-1 font-serif text-xs text-muted">
+                        <li>2025</li>
+                        <li aria-hidden="true">·</li>
+                        <li>Court métrage documentaire</li>
+                        <li aria-hidden="true">·</li>
+                        <li>Sénégal</li>
+                      </ul>
+                      <p className="mt-3 font-serif text-sm leading-snug">{ledger.body}</p>
+                    </div>
+                  </div>
+                  <dl className="mt-3 divide-y divide-ink border-y border-ink font-serif text-xs">
+                    <div className="grid grid-cols-[92px_minmax(0,1fr)] gap-2 py-2">
+                      <dt className="font-display uppercase">Réalisation</dt>
+                      <dd>Khalifa DIOP</dd>
+                    </div>
+                    <div className="grid grid-cols-[92px_minmax(0,1fr)] gap-2 py-2">
+                      <dt className="font-display uppercase">Scénario</dt>
+                      <dd>Khalifa DIOP</dd>
+                    </div>
+                    <div className="grid grid-cols-[92px_minmax(0,1fr)] gap-2 py-2">
+                      <dt className="font-display uppercase">Année</dt>
+                      <dd>2025</dd>
+                    </div>
+                  </dl>
+                </div>
+              ) : (
+                <p id={`ledger-${index}`} className="p-3 font-serif text-sm leading-snug">
+                  {ledger.body}
+                </p>
+              )
             ) : null}
           </article>
         ))}
@@ -176,17 +306,28 @@ function Studio() {
           alt={studioImages[imageIndex].alt}
           className="aspect-video w-full object-cover"
         />
-        <figcaption className="mt-2 font-serif text-sm text-muted italic">
-          Architecture, cinéma et traditions culturelles réunis en images.
-        </figcaption>
+        <figcaption className="mt-2 font-serif text-sm text-muted italic">{activeFilm}</figcaption>
       </figure>
       <div className="col-guide grid gap-8 px-4 py-8 lg:grid-cols-12 md:px-8">
         <div className="lg:col-span-8">
           <h2 className="font-display text-5xl leading-none uppercase md:text-6xl">
-            {isLionStory ? "Le faux-lion sans arène" : "Une fin d’après-midi à Médina"}
+            {isDamelStory
+              ? "Le fils du Damel"
+              : isLionStory
+                ? "Le faux-lion sans arène"
+                : "Une fin d’après-midi à Médina"}
           </h2>
           <div className="mt-5 grid gap-6 md:grid-cols-2">
-            {isLionStory ? (
+            {isDamelStory ? (
+              <>
+                <p data-part="column" className="t-column relative text-justify dropcap">
+                  À travers l’histoire de Mbakhane Diop, fils de Lat Dior devenu auxiliaire de l’administration coloniale après sa formation à l’École des otages, le film revient sur les mécanismes d’assimilation des héritiers des anciens royaumes. Son parcours croise celui de Cheikh Ahmadou Bamba dans le contexte des tensions coloniales de 1903.
+                </p>
+                <p data-part="column" className="t-column relative text-justify">
+                  Le récit interroge les contradictions d’une époque où les héritiers de la résistance africaine deviennent parfois les relais du pouvoir colonial.
+                </p>
+              </>
+            ) : isLionStory ? (
               <>
                 <p data-part="column" className="t-column relative text-justify dropcap">
                   À Saint-Louis, un faux-lion déambule dans les rues, transformant une figure du spectacle traditionnel en attraction touristique. À travers les témoignages d’un barman et d’un batteur de tam-tam, le film interroge les raisons de cette errance et les difficultés rencontrées par les acteurs du Simb. Entre portraits, gestes, musique et paroles, le récit conduit progressivement le faux-lion au Ndar-Ndar Café, où une arène symbolique est reconstruite.
@@ -210,10 +351,18 @@ function Studio() {
         </div>
         <aside data-part="sidebar" className="relative border border-ink bg-card lg:col-span-4">
           <h3 className="bg-ink px-4 py-3 text-paper t-kicker">
-            {isLionStory ? "La mise en scène du faux-lion" : "La mise en scène d’Appel Manqué"}
+            {isDamelStory
+              ? "La mise en scène du Fils du Damel"
+              : isLionStory
+                ? "La mise en scène du faux-lion"
+                : "La mise en scène d’Appel Manqué"}
           </h3>
           <div className="space-y-3 p-4 font-serif text-sm leading-snug">
-            {isLionStory ? (
+            {isDamelStory ? (
+              <p>
+                La mise en scène alterne images de l’ancienne école, documents d’archives, témoignages et reconstitutions. Les espaces de Saint-Louis et de Touba deviennent les lieux d’une mémoire confrontant héritage dynastique, pouvoir colonial et résistance spirituelle. Le parcours de Mbakhane est progressivement reconstitué à travers une narration visuelle qui interroge les traces laissées par l’assimilation coloniale.
+              </p>
+            ) : isLionStory ? (
               <p>
                 La mise en scène repose sur un dispositif alternant portrait documentaire, témoignages et reconstitution fictionnelle. Le faux-lion est filmé dans sa transformation, à travers des gros plans sur son costume, ses matières et ses gestes. Son absence de parole est compensée par la voix du batteur de tam-tam, qui devient son interprète. En parallèle, les témoignages du griot confrontent deux perceptions du phénomène. Le jardin du pont devient progressivement un espace de représentation où la musique, les notes mystiques et la chorégraphie reconstruisent symboliquement l’arène du Simb.
               </p>

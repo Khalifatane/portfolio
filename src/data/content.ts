@@ -203,9 +203,9 @@ export const ledgers = [
     body: "À Saint-Louis, un faux-lion erre dans les rues, loin de son arène. À travers des témoignages et des reconstitutions, le film explore les obstacles à la pratique du Simb. Au Ndar-Ndar Café, musique et chorégraphie font renaître le spectacle, interrogeant la place de cette tradition dans l’espace public et la mémoire collective.",
   },
   {
-    title: "Foyer",
+    title: "Le fils du Damel",
     tone: "bg-copper",
-    body: "Entretenir un feu nocturne pour une rue qui s’est éteinte. Ce qui reste compte. Tout comme ceux qu’on laisse s’en approcher.",
+    body: "À Saint-Louis, l’ancienne École des otages raconte une histoire d’assimilation coloniale. À travers le parcours de Mbakhane Diop, fils de Lat Dior et ancien élève de cette institution, le film explore les contradictions de la domination coloniale et son rôle dans les tensions ayant conduit à l’exil de Cheikh Ahmadou Bamba.",
   },
   {
     title: "Oiseaux de papier",
